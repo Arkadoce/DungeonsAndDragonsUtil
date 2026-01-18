@@ -2,13 +2,13 @@ package logic;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import logic.generators.Generator;
 import model.Event;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class EventGenerator extends Generator<Event> {
 
@@ -49,6 +49,6 @@ public class EventGenerator extends Generator<Event> {
         if (suitableEvents.isEmpty()) {
             return new Event("Тишина", "Слышен лишь плач цикад", false, List.of(currentLocation));
         }
-        return suitableEvents.get()
+        return suitableEvents.get(random.nextInt(suitableEvents.size()));
     }
 }

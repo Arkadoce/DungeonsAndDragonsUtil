@@ -1,6 +1,7 @@
-package logic;
+package logic.generators;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import logic.generators.Generator;
 import model.NPC;
 import model.NpcDataWrapper;
 import model.constants.Race;

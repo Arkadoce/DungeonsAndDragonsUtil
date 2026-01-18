@@ -1,6 +1,4 @@
-import logic.GeneratorService;
-import model.Loot;
-import model.NPC;
+import logic.generators.GeneratorService;
 
 import java.io.IOException;
 import java.util.Scanner;
