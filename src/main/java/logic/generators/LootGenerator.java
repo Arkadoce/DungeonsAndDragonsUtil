@@ -2,6 +2,7 @@ package logic.generators;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import logic.SessionAnalytics;
 import model.Loot;
 import model.constants.Rarity;
 

@@ -2,6 +2,8 @@ package model;
 
 import model.constants.Rarity;
 
+import java.util.Objects;
+
 public class Loot {
 
     private String name;
@@ -77,5 +79,18 @@ public class Loot {
                 ", Вес =" + weight +
                 ", Редкость =" + rarity +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Loot loot = (Loot) o;
+        return Objects.equals(name, loot.name) && Objects.equals(description, loot.description);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, description);
     }
 }
