@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import model.Loot;
 import model.NPC;
 import model.NpcDataWrapper;
-import model.constants.Location;
 import model.constants.Race;
 import model.constants.Rarity;
 

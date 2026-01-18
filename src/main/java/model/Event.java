@@ -1,29 +1,32 @@
 package model;
 
-import model.constants.Location;
+import java.util.List;
 
 public class Event {
 
     private String name;
     private String description;
-    private Location category;
-/*
-    private int id;
-
- */
-    private byte difficulty;
+    private boolean combat;
+    private byte count;
+    private byte difficult;
+    private List<String> locations;
 
     public Event() {}
 
-    public Event(String name, String description, Location category, int id, byte difficulty) {
+    public Event(String name, String description, boolean combat, List<String> locations) {
         this.name = name;
         this.description = description;
-        this.category = category;
-        /*
-        this.id = id;
+        this.combat = combat;
+        this.locations = locations;
+    }
 
-         */
-        this.difficulty = difficulty;
+    public Event(String name, String description, boolean combat, byte count, byte difficult, List<String> locations) {
+        this.name = name;
+        this.description = description;
+        this.combat = combat;
+        this.count = count;
+        this.difficult = difficult;
+        this.locations = locations;
     }
 
     public String getName() {
@@ -40,26 +43,29 @@ public class Event {
         this.description = description;
     }
 
-    public Location getCategory() {
-        return category;
+    public byte getCount() {
+        return count;
     }
-    public void setCategory(Location category) {
-        this.category = category;
+    public void setCount(byte count) {
+        this.count = count;
     }
-    /*
 
-    public int getId() {
-        return id;
+    public byte getDifficult() {
+        return difficult;
     }
-    public void setId(int id) {
-        this.id = id;
+    public void setDifficult(byte difficult) {
+        this.difficult = difficult;
     }
-     */
 
-    public int getDifficulty() {
-        return difficulty;
+    public boolean isCombat() {
+        return combat;
     }
-    public void setDifficulty(byte difficulty) {
-        this.difficulty = difficulty;
+
+    public List<String> getLocations() {
+        return locations;
+    }
+
+    public void setLocations(List<String> locations) {
+        this.locations = locations;
     }
 }
