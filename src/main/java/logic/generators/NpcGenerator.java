@@ -43,6 +43,17 @@ public class NpcGenerator extends Generator<NPC> {
         }
     }
 
+    public NpcGenerator() {
+        try {
+            loadNpcFromFile();
+        } catch (IOException e) {
+            System.err.println("Критическая ошибка: не удалось загрузить НИПов!");
+            this.map = new HashMap<>();
+            this.stories = new ArrayList<>();
+            this.traits = new ArrayList<>();
+        }
+    }
+
     @Override
     public NPC generate() {
         NPC newNpc = new NPC();

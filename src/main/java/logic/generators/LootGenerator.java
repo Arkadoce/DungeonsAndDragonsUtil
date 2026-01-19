@@ -36,6 +36,15 @@ public class LootGenerator extends Generator<Loot> {
         }
     }
 
+    public LootGenerator() {
+        try {
+            loadLootFromFile();
+        } catch (IOException e) {
+            System.err.println("Критическая ошибка: не удалось загрузить лут!");
+            this.lootDatabase = new ArrayList<>();
+        }
+    }
+
     public Rarity getRandomRarity() {
         int roll = random.nextInt(100) + 1;
 
