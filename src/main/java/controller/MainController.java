@@ -30,12 +30,14 @@ public class MainController {
 
     @FXML
     private void onRollClick() {
-        String formula = inputField.getText();
         try {
+            String formula = inputField.getText();
             int result = diceRoller.rollDice(formula);
             resultLabel.setText("Результат: " + result);
+            resultLabel.setStyle("-fx-text-fill: black;");
         } catch (Exception e) {
-            resultLabel.setText("Ошибка в формуле!");
+            resultLabel.setText("Неверный формат!");
+            resultLabel.setStyle("-fx-text-fill: red;");
         }
     }
 
