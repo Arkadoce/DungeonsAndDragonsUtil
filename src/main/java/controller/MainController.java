@@ -9,12 +9,15 @@ import logic.generators.NpcGenerator;
 import model.Event;
 import model.Loot;
 import model.NPC;
+import model.constants.Rarity;
 
 import java.io.IOException;
 
 public class MainController {
 
-    @FXML private TextArea outputArea;
+    @FXML private TextArea lootArea;
+    @FXML private TextArea npcArea;
+    @FXML private TextArea eventArea;
     @FXML private ComboBox<String> locationComboBox;
     @FXML private CheckBox combatCheckBox;
     @FXML private TextField inputField;
@@ -40,21 +43,22 @@ public class MainController {
     private void onGenerateLootClick() {
         Loot loot = lootGen.generate();
 
-        outputArea.appendText("Выпал лут: " + loot.getName() + "\n");
-        outputArea.appendText("Описание: " + loot.getDescription() + "\n");
-        outputArea.appendText("Редкость: " + loot.getRarity() + "\n");
-        outputArea.appendText("Вес: " + loot.getWeight() + " фунтов" + "\n");
-        outputArea.appendText("Стоимость: " + loot.getCost() + "\n");
-        outputArea.appendText("--- \n");
+        lootArea.appendText("Выпал лут: " + loot.getName() + "\n");
+        lootArea.appendText("Описание: " + loot.getDescription() + "\n");
+        lootArea.appendText("Редкость: " + loot.getRarity() + "\n");
+        lootArea.appendText("Вес: " + loot.getWeight() + " фунтов" + "\n");
+        lootArea.appendText("Стоимость: " + loot.getCost() + "\n");
+        if (loot.getRarity() == Rarity.LEGENDARY) lootArea.appendText("*** НАЙДЕН ЛЕГЕНДАРНЫЙ ПРЕДМЕТ ***");
+        lootArea.appendText("--- \n");
     }
 
     @FXML
     private void onGenerateNpcClick() {
         NPC npc = npcGen.generate();
 
-        outputArea.appendText("\n NPC: " + npc.getName() + " (" + npc.getRace() + ")\n");
-        outputArea.appendText("Характер: " + npc.getPersonality() + "\n");
-        outputArea.appendText("История: " + npc.getStory() + "\n");
+        npcArea.appendText("\n NPC: " + npc.getName() + " (" + npc.getRace() + ")\n");
+        npcArea.appendText("Характер: " + npc.getPersonality() + "\n");
+        npcArea.appendText("История: " + npc.getStory() + "\n");
     }
 
     @FXML
@@ -70,14 +74,24 @@ public class MainController {
 
         Event event = eventGen.generate(selectedLoc, isCombat);
 
-        outputArea.appendText("\n--- СОБЫТИЕ [" + selectedLoc + "] ---\n");
-        outputArea.appendText("Название: " + event.getName() + "\n");
-        outputArea.appendText("Описание: " + event.getDescription() + "\n");
-        outputArea.appendText("Тип: " + (event.isCombat() ? "Боевое" : "Нейтральное") + "\n");
+        eventArea.appendText("\n--- СОБЫТИЕ [" + selectedLoc + "] ---\n");
+        eventArea.appendText("Название: " + event.getName() + "\n");
+        eventArea.appendText("Описание: " + event.getDescription() + "\n");
+        eventArea.appendText("Тип: " + (event.isCombat() ? "Боевое" : "Нейтральное") + "\n");
     }
 
     @FXML
-    private void onClearLog() {
-        outputArea.clear();
+    private void onClearEventLog() {
+        eventArea.clear();
+    }
+
+    @FXML
+    private void onClearLootLog() {
+        lootArea.clear();
+    }
+
+    @FXML
+    private void onClearNpcLog() {
+        npcArea.clear();
     }
 }
