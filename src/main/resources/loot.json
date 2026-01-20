@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Ржавая вилка",
+    "description": "Ничем не примечательная вилка",
+    "cost": 1,
+    "weight": 0.1,
+    "rarity": "COMMON"
+  },
+  {
+    "name": "Серебряное кольцо",
+    "description": "Моя прелесть...",
+    "cost": 10,
+    "weight": 0.05,
+    "rarity": "UNCOMMON"
+  },
+  {
+    "name": "Меч Тысячи Истин",
+    "description": "Легендарный артефакт",
+    "cost": 10000,
+    "weight": 30,
+    "rarity": "LEGENDARY"
+  },
+  {
+    "name": "Камень",
+    "description": "Это просто камень, он отлично лежит в руке",
+    "cost": 0,
+    "weight": 5,
+    "rarity": "COMMON"
+  },
+  {
+    "name": "Стальной кинжал",
+    "description": "Смертоносное оружие в правильных руках",
+    "cost": 5,
+    "weight": 10,
+    "rarity": "UNCOMMON"
+  },
+  {
+    "name": "Старый сапог",
+    "description": "Фу, он воняет",
+    "cost": 0,
+    "weight": 15,
+    "rarity": "COMMON"
+  },
+  {
+    "name": "Стейк из королевской коровы Долли",
+    "description": "Такой сочный и мясистый, да и прожарка идеальная",
+    "cost": 150,
+    "weight": 18,
+    "rarity": "EPIC"
+  },
+  {
+    "name": "Мифрил",
+    "description": "От одного лишь взгляда я уменьшился в росте, отрастил бороду и захотел пива",
+    "cost": 200,
+    "weight": 50,
+    "rarity": "RARE"
+  }
+]
